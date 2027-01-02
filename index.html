@@ -76,7 +76,7 @@ section{padding:clamp(72px,8vw,108px) 0;position:relative}
 .section-head p{font:400 1.12rem/1.65 var(--serif);color:var(--muted);margin:10px auto 0;max-width:620px}
 .intro{background:rgba(255,250,241,.84);text-align:center;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .intro-copy{max-width:770px;margin:auto;font:400 clamp(1.55rem,2.8vw,2.1rem)/1.5 var(--serif);color:#60482e}
-.divider-flower{color:var(--gold);font-size:1.55rem;margin:25px 0}
+.divider-flower{color:var(--gold);font-size:1.55rem;margin:25px 0;display:flex;justify-content:center;align-items:center}.ornament-star{display:block;width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round}.ornament-star circle{fill:currentColor;stroke:none}.hero-flourish{display:flex;align-items:center;justify-content:center;gap:10px}.ornament-leaf{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
 .countdown{display:flex;justify-content:center;gap:clamp(18px,5vw,58px);margin:40px 0 0}
 .countdown div{min-width:60px}.countdown strong{display:block;font:500 clamp(2.2rem,5vw,3.7rem)/1 var(--serif);color:#77572e}
 .countdown span{font:.6rem var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
@@ -596,6 +596,13 @@ body p, body li, .detail-card p, .schedule-row p, .story-copy p,
 .rsvp-change-response:focus-visible{outline:2px solid #602f03;outline-offset:3px}
 .rsvp-change-response:disabled{opacity:.65;cursor:default}
 
+
+/* iPhone/Safari icon consistency */
+.ornament-star,.ornament-leaf{shape-rendering:geometricPrecision;vector-effect:non-scaling-stroke}
+@supports (-webkit-touch-callout:none){
+  .divider-flower,.hero-flourish,.rsvp-modal-ornament{font-family:Georgia,serif;-webkit-font-smoothing:antialiased}
+  .nav a{ -webkit-transform:translateZ(0); transform:translateZ(0); }
+}
 </style>
 <!-- Decorative symbols use native text/CSS; no external icon font or icon JavaScript is required. -->
 </head>
@@ -613,7 +620,7 @@ body p, body li, .detail-card p, .schedule-row p, .story-copy p,
         <div class="date-side">At 4:00 PM</div>
       </div>
       <p class="hero-place">Gunita Villas and Pavilion · Sto. Tomas, Batangas</p>
-      <div class="hero-flourish" aria-hidden="true">— ❧ —</div>
+      <div class="hero-flourish" aria-hidden="true"><span>—</span><svg class="ornament-leaf" viewBox="0 0 40 40"><path d="M7 31C7 17 17 7 33 7 33 23 23 33 7 31Z"/><path d="M8 32 29 11M15 25l-1-9m8 2 8 1"/></svg><span>—</span></div>
       <p class="hero-tagline">A garden wedding to celebrate<br>love, family and forever.</p>
     </div>
     <figure class="hero-art-wrap">
@@ -623,7 +630,7 @@ body p, body li, .detail-card p, .schedule-row p, .story-copy p,
   <div class="scroll">A day to remember · Scroll to explore</div>
 </header>
 <main>
-<section class="intro"><div class="wrap"><div class="eyebrow">Save the date</div><div class="intro-copy">Somehow, all the little moments along the way brought us here. We'd love to have you with us as we begin our next chapter.</div><div class="divider-flower">✳</div><div class="countdown" aria-label="Countdown to the wedding"><div><strong id="days">—</strong><span>Days</span></div><div><strong id="hours">—</strong><span>Hours</span></div><div><strong id="minutes">—</strong><span>Minutes</span></div><div><strong id="seconds">—</strong><span>Seconds</span></div></div></div></section>
+<section class="intro"><div class="wrap"><div class="eyebrow">Save the date</div><div class="intro-copy">Somehow, all the little moments along the way brought us here. We'd love to have you with us as we begin our next chapter.</div><div class="divider-flower" aria-hidden="true"><svg class="ornament-star" viewBox="0 0 48 48" role="img"><path d="M24 2 28.5 19.5 46 24 28.5 28.5 24 46 19.5 28.5 2 24 19.5 19.5Z"/><circle cx="24" cy="24" r="3"/></svg></div><div class="countdown" aria-label="Countdown to the wedding"><div><strong id="days">—</strong><span>Days</span></div><div><strong id="hours">—</strong><span>Hours</span></div><div><strong id="minutes">—</strong><span>Minutes</span></div><div><strong id="seconds">—</strong><span>Seconds</span></div></div></div></section>
 <section class="proposal" id="proposal">
   <div class="wrap">
     <div class="section-head">
@@ -732,12 +739,12 @@ body p, body li, .detail-card p, .schedule-row p, .story-copy p,
     </div>
   </div>
 </section>
-<section id="faq"><div class="wrap"><div class="section-head"><div class="eyebrow">A few helpful notes</div><h2>Good to Know</h2></div><div class="faq"><details><summary>When should I RSVP?</summary><p>Let us know by March 01, 2027, through the RSVP form above.</p></details><details><summary>When should I arrive at the venue?</summary><p>We kindly encourage everyone to arrive at least 30 minutes before the ceremony so you have time to settle in before the celebration begins.</p></details><details><summary>Is parking available?</summary><p>Yes! Parking is available at the venue and can accommodate up to 40 cars. Parking is available on a first-come, first-served basis.</p></details><details><summary>Are the ceremony and reception at the same venue?</summary><p>Yes. Both will take place within Gunita Villas and Pavilion. The ceremony will be at Jardin de Josefina, followed by the reception at Cynthia Hall. Both areas are within the same venue, so there’s no need to travel to another location.</p></details><details><summary>What should I wear?</summary><p>You can find outfit inspiration and the color guide in the attire section above. Just remember to leave white for the bride!</p></details><details><summary>Can I bring an additional guest?</summary><p>Only an invited guest whose invitation includes an additional-guest allowance may enter extra guest name(s). The RSVP form will show the permitted maximum and will not allow more names than that allowance.</p></details><details><summary>Can I bring children?</summary><p>We love little ones, but we kindly ask that our celebration be an adults-only gathering. Children who are immediate family members of the bride or groom are the exception and may attend if they are specifically included in the invitation. Thank you for your understanding.</p></details><details><summary>What if I have more questions?</summary><p>Send us a message at 0921 484 3835. Just introduce yourself when you message so we know who we’re chatting with.</p></details></div></div></section>
+<section id="faq"><div class="wrap"><div class="section-head"><div class="eyebrow">A few helpful notes</div><h2>Good to Know</h2></div><div class="faq"><details><summary>When should I RSVP?</summary><p>Let us know by March 01, 2027, through the RSVP form above.</p></details><details><summary>When should I arrive at the venue?</summary><p>We kindly encourage everyone to arrive at least 30 minutes before the ceremony so you have time to settle in before the celebration begins.</p></details><details><summary>Is parking available?</summary><p>Yes! Parking is available at the venue and can accommodate up to 40 cars. Parking is available on a first-come, first-served basis.</p></details><details><summary>Are the ceremony and reception at the same venue?</summary><p>Yes. Both will take place within Gunita Villas and Pavilion. The ceremony will be at Jardin de Josefina, followed by the reception at Cynthia Hall. Both areas are within the same venue, so there’s no need to travel to another location.</p></details><details><summary>What should I wear?</summary><p>You can find outfit inspiration and the color guide in the attire section above. Just remember to leave white for the bride!</p></details><details><summary>Can I bring an additional guest?</summary><p>Only an invited guest whose invitation includes an additional-guest allowance may enter extra guest name(s). The RSVP form will show the permitted maximum and will not allow more names than that allowance.</p></details><details><summary>Can I bring children?</summary><p>We love little ones, but we kindly ask that our celebration be an adults-only gathering. Children who are immediate family members of the bride or groom are the exception and may attend if they are specifically included in the invitation. Thank you for your understanding.</p></details><details><summary>What gifts should we bring?</summary><p>Your presence is the most precious gift we could ask for, and celebrating this special day with us means more than anything. If you would still like to give us a gift, a monetary gift would be warmly appreciated. Please know that it is entirely optional your love and presence are more than enough.</p></details><details><summary>What if I have more questions?</summary><p>Send us a message at 0921 484 3835. Just introduce yourself when you message so we know who we’re chatting with.</p></details></div></div></section>
 </main>
 <footer class="footer"><div class="eyebrow">With love,</div><h2>Irish <span class="amp">&</span> Ridge</h2><p>April 23, 2027 · Sto. Tomas, Batangas</p><p>We can't wait to celebrate with you.</p></footer>
 <div class="rsvp-submit-overlay" id="rsvpHistoryOverlay" role="dialog" aria-modal="true" aria-labelledby="rsvpHistoryTitle" aria-describedby="rsvpHistoryMessage" hidden>
   <div class="rsvp-history-card">
-    <div class="rsvp-modal-ornament" aria-hidden="true">✧</div>
+    <div class="rsvp-modal-ornament" aria-hidden="true"><svg class="ornament-star" viewBox="0 0 48 48"><path d="M24 2 28.5 19.5 46 24 28.5 28.5 24 46 19.5 28.5 2 24 19.5 19.5Z"/><circle cx="24" cy="24" r="3"/></svg></div>
     <h3 id="rsvpHistoryTitle">A little RSVP update</h3>
     <p id="rsvpHistoryMessage">You have already submitted an RSVP for this invitation.</p>
     <ul class="rsvp-history-list" id="rsvpHistoryList"></ul>
@@ -1326,7 +1333,7 @@ const guestDirectory = [];
 <div class="rsvp-submit-overlay" id="rsvpSubmitOverlay" role="dialog" aria-modal="true" aria-labelledby="rsvpSubmitTitle" aria-describedby="rsvpSubmitMessage">
   <div class="rsvp-submit-card" id="rsvpSubmitCard">
     <div class="rsvp-loader" aria-hidden="true"></div>
-    <div class="rsvp-modal-ornament" aria-hidden="true">✧</div>
+    <div class="rsvp-modal-ornament" aria-hidden="true"><svg class="ornament-star" viewBox="0 0 48 48"><path d="M24 2 28.5 19.5 46 24 28.5 28.5 24 46 19.5 28.5 2 24 19.5 19.5Z"/><circle cx="24" cy="24" r="3"/></svg></div>
     <h3 id="rsvpSubmitTitle">Sending your RSVP</h3>
     <p id="rsvpSubmitMessage">Please wait while we save your response.</p>
     <button class="rsvp-modal-close" id="rsvpModalClose" type="button">Continue</button>
