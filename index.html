@@ -523,6 +523,7 @@ section[id], header[id] { scroll-margin-top:0; }
 .rsvp-extra-field{display:block;margin-top:9px;color:#765b3c;font:600 .62rem/1.4 var(--sans);letter-spacing:.07em;text-transform:uppercase}
 .rsvp-extra-field input{display:block;width:100%;min-width:0;margin-top:5px;padding:11px 12px;border:1px solid #d9c8a8;background:#fffdf8;color:var(--ink);font:400 .98rem var(--serif);letter-spacing:0;text-transform:none}
 .rsvp-extra-field input:focus{outline:2px solid #b18b54;outline-offset:1px}
+.rsvp-search-wrap{scroll-margin-block:5rem}
 .rsvp-allowance-hint,.rsvp-no-additional{margin:9px 0 0;color:#927b5e;font:italic .79rem/1.4 var(--serif)}
 @media(max-width:600px){.rsvp-additional-guests{padding:12px}.rsvp-extra-field input{font-size:16px;padding:12px}.rsvp-allowance-hint,.rsvp-no-additional,.rsvp-additional-state{font-size:.76rem}}
 
@@ -1275,6 +1276,9 @@ const guestDirectory = [];
     // Closing a completed RSVP modal refreshes the page so the next guest
     // starts with a clean invitation search and current master-list status.
     const closeSubmitModal = () => {
+      // Preserve a one-time instruction across the reload so the browser
+      // cannot restore the previous RSVP section's scroll position.
+      try { sessionStorage.setItem('irishRidgeReturnToTopAfterRsvp', '1'); } catch (_) {}
       window.location.reload();
     };
     submitOverlay.classList.add('is-visible');
@@ -1440,5 +1444,63 @@ const guestDirectory = [];
 })();
 </script>
 
+
+
+<script>
+// Navigate to the RSVP section. On a cold first load, fonts and images above
+// this section can still shift the document after the first position is read.
+// Re-measure briefly after the initial scroll so the first click lands exactly
+// where later clicks do, without changing ordinary/manual page scrolling.
+(function () {
+  const links = document.querySelectorAll('.nav a[href="#rsvp"]');
+  const section = document.getElementById('rsvp');
+  if (!links.length || !section) return;
+
+  let navigationToken = 0;
+  const getDestination = () => {
+    const nav = document.querySelector('.nav');
+    const navHeight = nav ? nav.getBoundingClientRect().height : 0;
+    const sectionTop = section.getBoundingClientRect().top + window.scrollY;
+    return Math.max(0, sectionTop - navHeight);
+  };
+
+  links.forEach(link => link.addEventListener('click', event => {
+    event.preventDefault();
+    const token = ++navigationToken;
+    if (window.location.hash !== '#rsvp') history.pushState(null, '', '#rsvp');
+
+    const align = () => {
+      if (token !== navigationToken) return;
+      window.scrollTo({ top: getDestination(), left: 0, behavior: 'smooth' });
+    };
+
+    // Initial immediate positioning, then correct for late layout shifts on
+    // the first visit. These are bounded corrections, not a scroll lock.
+    requestAnimationFrame(() => {
+      align();
+      [250, 650, 1100].forEach(delay => setTimeout(() => {
+        if (token === navigationToken) {
+          window.scrollTo({ top: getDestination(), left: 0, behavior: 'auto' });
+        }
+      }, delay));
+    });
+  }));
+})();
+</script>
+
+<script>
+(() => {
+  let returnToTop = false;
+  try {
+    returnToTop = sessionStorage.getItem('irishRidgeReturnToTopAfterRsvp') === '1';
+    if (returnToTop) sessionStorage.removeItem('irishRidgeReturnToTopAfterRsvp');
+  } catch (_) {}
+  if (!returnToTop) return;
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  const goTop = () => window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  goTop();
+  window.addEventListener('load', () => { goTop(); requestAnimationFrame(goTop); }, { once: true });
+})();
+</script>
 
 </body></html>
